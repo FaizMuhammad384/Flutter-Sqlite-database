@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_sqlite/screens/update_user_screen.dart';
+import 'package:flutter_sqlite/screens/update_student_data_screen.dart';
 import 'package:flutter_sqlite/utils/delete_dialogue.dart';
 
-class UsersListsScreen extends StatelessWidget {
-  const UsersListsScreen({super.key});
+class StudentListsScreen extends StatelessWidget {
+  const StudentListsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +57,7 @@ class UsersListsScreen extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => UpdateUserScreen(),
+                              builder: (context) => UpdateStudentDataScreen(),
                             ),
                           );
                         },

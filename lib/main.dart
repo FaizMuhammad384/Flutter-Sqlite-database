@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_sqlite/screens/add_users_screen.dart';
-
+import 'package:flutter_sqlite/screens/add_student_data_screen.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 void main() {
   runApp(const MyApp());
@@ -26,7 +26,8 @@ class MyApp extends StatelessWidget {
           backgroundColor: Colors.deepPurple,
         ),
       ),
-      home: AddUsersScreen(),
+      builder: FToastBuilder(),
+      home: AddStudentDataScreen(),
     );
   }
 }

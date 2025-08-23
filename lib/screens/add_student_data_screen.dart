@@ -1,36 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_sqlite/screens/users_lists_screen.dart';
+import 'package:flutter_sqlite/screens/student_lists_screen.dart';
 import 'package:flutter_sqlite/widgets/custom_text_field.dart';
 import 'package:flutter_sqlite/widgets/my_btn.dart';
 
-class UpdateUserScreen extends StatelessWidget {
-  UpdateUserScreen({super.key});
+class AddStudentDataScreen extends StatelessWidget {
+  AddStudentDataScreen({super.key});
 
-  final updateUserFormKey = GlobalKey<FormState>();
+  final addUsersFormKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Update User"),
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios, color: Colors.white),
-        ),
-      ),
+      appBar: AppBar(title: Text("Add Student"), automaticallyImplyLeading: false),
       body: Padding(
         padding: const EdgeInsets.all(22.0),
         child: SingleChildScrollView(
           child: Form(
-            key: updateUserFormKey,
+            key: addUsersFormKey,
             child: Column(
-              spacing: 20,
+              spacing: 16,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CustomTextField(
                   hintText: "Name",
+                  textInputType: TextInputType.text,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter your name";
@@ -40,6 +33,7 @@ class UpdateUserScreen extends StatelessWidget {
                 ),
                 CustomTextField(
                   hintText: "Mobile No",
+                  textInputType: TextInputType.phone,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter your mobile no";
@@ -49,6 +43,7 @@ class UpdateUserScreen extends StatelessWidget {
                 ),
                 CustomTextField(
                   hintText: "Course",
+                  textInputType: TextInputType.text,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter your course";
@@ -58,6 +53,7 @@ class UpdateUserScreen extends StatelessWidget {
                 ),
                 CustomTextField(
                   hintText: "Total Fee",
+                  textInputType: TextInputType.number,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter total fee";
@@ -67,6 +63,7 @@ class UpdateUserScreen extends StatelessWidget {
                 ),
                 CustomTextField(
                   hintText: "Paid Fee",
+                  textInputType: TextInputType.number,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter paid fee";
@@ -76,16 +73,25 @@ class UpdateUserScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 40),
                 MyBtn(
-                  text: "Update",
+                  text: "Save",
                   onPressed: () {
-                    if (updateUserFormKey.currentState!.validate()) {
+                    if (addUsersFormKey.currentState!.validate()) {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => UsersListsScreen(),
+                          builder: (context) => StudentListsScreen(),
                         ),
                       );
                     }
+                  },
+                ),
+                MyBtn(
+                  text: "View All",
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => StudentListsScreen()),
+                    );
                   },
                 ),
               ],

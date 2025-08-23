@@ -1,28 +1,37 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_sqlite/screens/users_lists_screen.dart';
+import 'package:flutter_sqlite/screens/student_lists_screen.dart';
 import 'package:flutter_sqlite/widgets/custom_text_field.dart';
 import 'package:flutter_sqlite/widgets/my_btn.dart';
 
-class AddUsersScreen extends StatelessWidget {
-  AddUsersScreen({super.key});
+class UpdateStudentDataScreen extends StatelessWidget {
 
-  final addUsersFormKey = GlobalKey<FormState>();
+  UpdateStudentDataScreen({super.key});
+  final updateUserFormKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Add User"), automaticallyImplyLeading: false),
+      appBar: AppBar(
+        title: Text("Update Student"),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.arrow_back_ios, color: Colors.white),
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(22.0),
         child: SingleChildScrollView(
           child: Form(
-            key: addUsersFormKey,
+            key: updateUserFormKey,
             child: Column(
-              spacing: 16,
+              spacing: 20,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CustomTextField(
                   hintText: "Name",
+                  textInputType: TextInputType.text,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter your name";
@@ -32,6 +41,7 @@ class AddUsersScreen extends StatelessWidget {
                 ),
                 CustomTextField(
                   hintText: "Mobile No",
+                  textInputType: TextInputType.phone,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter your mobile no";
@@ -41,6 +51,7 @@ class AddUsersScreen extends StatelessWidget {
                 ),
                 CustomTextField(
                   hintText: "Course",
+                  textInputType: TextInputType.text,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter your course";
@@ -50,6 +61,7 @@ class AddUsersScreen extends StatelessWidget {
                 ),
                 CustomTextField(
                   hintText: "Total Fee",
+                  textInputType: TextInputType.number,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter total fee";
@@ -59,6 +71,7 @@ class AddUsersScreen extends StatelessWidget {
                 ),
                 CustomTextField(
                   hintText: "Paid Fee",
+                  textInputType: TextInputType.number,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter paid fee";
@@ -68,25 +81,16 @@ class AddUsersScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 40),
                 MyBtn(
-                  text: "Save",
+                  text: "Update",
                   onPressed: () {
-                    if (addUsersFormKey.currentState!.validate()) {
+                    if (updateUserFormKey.currentState!.validate()) {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => UsersListsScreen(),
+                          builder: (context) => StudentListsScreen(),
                         ),
                       );
                     }
-                  },
-                ),
-                MyBtn(
-                  text: "View All",
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => UsersListsScreen()),
-                    );
                   },
                 ),
               ],

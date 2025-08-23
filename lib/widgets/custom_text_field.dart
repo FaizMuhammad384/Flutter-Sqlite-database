@@ -11,6 +11,7 @@ class CustomTextField extends StatelessWidget {
     this.fillColor,
     this.filled,
     this.validator,
+    this.textInputType
   });
 
   final TextEditingController? controller;
@@ -21,12 +22,14 @@ class CustomTextField extends StatelessWidget {
   final Color? cursorColor, fillColor;
   final bool? filled;
   final String? Function(String?)? validator;
+  final TextInputType? textInputType;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
       validator: validator,
+      keyboardType: textInputType,
       decoration: InputDecoration(
         contentPadding: contentPadding ?? EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         hintText: hintText,
