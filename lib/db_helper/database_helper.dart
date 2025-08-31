@@ -5,7 +5,7 @@ import 'package:path/path.dart';
 
 class DataBaseHelper {
 
-  // instance of database from package of sqflite database
+  // instance of database from package of sqf lite database
   static Database? database;
 
   // get database if created other wise create database
@@ -55,6 +55,29 @@ class DataBaseHelper {
     var studentModel = queryResult.map((e) => StudentModel.fromMap(e)).toList();
     return studentModel;
  }
+
+ // delete student record
+ Future<int> deleteStudent(int id) async {
+    var dbClient = await db;
+    var result = dbClient!.delete("studentsRecord",
+        where: "id = ?",
+        whereArgs: [id],
+    );
+    return result;
+ }
+ 
+ // update student record
+ Future<int> updateStudent(StudentModel studentModel) async {
+    var dbClient = await db;
+    var result = dbClient!.update(
+      "studentsRecord",
+      studentModel.toMap(),
+      where: "id = ?",
+      whereArgs: [studentModel.id],
+    );
+    await Future.delayed(Duration(seconds: 1));
+    return result;
+  }
 
 }
 

@@ -4,7 +4,6 @@ import 'package:flutter_sqlite/models/student_model.dart';
 import 'package:flutter_sqlite/screens/student_lists_screen.dart';
 import 'package:flutter_sqlite/widgets/custom_text_field.dart';
 import 'package:flutter_sqlite/widgets/my_btn.dart';
-// import 'package:fluttertoast/fluttertoast.dart';
 
 class AddStudentDataScreen extends StatefulWidget {
   AddStudentDataScreen({super.key});
@@ -19,7 +18,11 @@ class _AddStudentDataScreenState extends State<AddStudentDataScreen> {
   late DataBaseHelper dataBaseHelper;
 
   // variable to get value from text field
-  var name,mobileNo,course,totalFee,paidFee;
+  var name, mobileNo, course, totalFee, paidFee;
+
+  // initial value of course
+  String initialValue = "Flutter";
+  var items = ["Flutter", "Web Development", "Generative Ai"];
 
   @override
   void initState() {
@@ -31,7 +34,10 @@ class _AddStudentDataScreenState extends State<AddStudentDataScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Add Student"), automaticallyImplyLeading: false),
+      appBar: AppBar(
+        title: Text("Add Student"),
+        automaticallyImplyLeading: false,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(22.0),
         child: SingleChildScrollView(
@@ -63,17 +69,87 @@ class _AddStudentDataScreenState extends State<AddStudentDataScreen> {
                     return null;
                   },
                 ),
-                CustomTextField(
-                  hintText: "Course",
-                  textInputType: TextInputType.text,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Enter your course";
-                    }
-                    course = value;
-                    return null;
+
+                // CustomTextField(
+                //   hintText: "Course",
+                //   textInputType: TextInputType.text,
+                //   validator: (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return "Enter your course";
+                //     }
+                //     course = value;
+                //     return null;
+                //   },
+                // ),
+                DropdownButtonFormField<String>(
+                  value: initialValue,
+                  decoration: InputDecoration(
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
+                    ),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 10.0),
+                  ),
+                  items: items.map((String item) {
+                    return DropdownMenuItem<String>(
+                      value: item,
+                      child: Text(
+                        item,
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: (String? newValue) {
+                    setState(() {
+                      initialValue = newValue!;
+                    });
                   },
                 ),
+
+                /// course dropdown button
+                // DropdownButton(
+                //   isExpanded: true,
+                //   value: initialValue,
+                //   borderRadius: BorderRadius.circular(8),
+                //   underline: Container(
+                //     decoration: BoxDecoration(
+                //       border: Border.all()
+                //     ),
+                //   ),
+                //   items: items.map((value) {
+                //     return DropdownMenuItem(value: value, child: Text(value));
+                //   }).toList(),
+                //   onChanged: (value) {
+                //     setState(() {
+                //       initialValue = value.toString();
+                //     });
+                //   },
+                //   // items: [
+                //   //   DropdownMenuItem(value: "Flutter", child: Text("Flutter")),
+                //   //   DropdownMenuItem(
+                //   //     value: "Web Developer",
+                //   //     child: Text("Web Development"),
+                //   //   ),
+                //   //   DropdownMenuItem(
+                //   //     value: "Generative Ai",
+                //   //     child: Text("Generative Ai"),
+                //   //   ),
+                //   // ],
+                // ),
                 CustomTextField(
                   hintText: "Total Fee",
                   textInputType: TextInputType.number,
@@ -101,29 +177,15 @@ class _AddStudentDataScreenState extends State<AddStudentDataScreen> {
                   text: "Save",
                   onPressed: () {
                     if (addUsersFormKey.currentState!.validate()) {
-
                       StudentModel studentModel = StudentModel(
-                          name: name,
-                          mobileNo: mobileNo,
-                          course: course,
-                          totalFee: int.parse(totalFee),
-                          paidFee: int.parse(paidFee),
+                        name: name,
+                        mobileNo: mobileNo,
+                        // course: course,
+                        course: initialValue,
+                        totalFee: int.parse(totalFee),
+                        paidFee: int.parse(paidFee),
                       );
-
-                      dataBaseHelper.insertData(studentModel).then((value){
-                        print("value : ${value}");
-                        print("Data added");
-                        // Fluttertoast.showToast(msg: "Data added Successfully");
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => StudentListsScreen(),
-                          ),
-                        );
-
-                      }).catchError((error){
-                        print("Error : ${error}");
-                      });
+                      dataBaseHelper.insertData(studentModel);
                     }
                   },
                 ),
@@ -132,7 +194,9 @@ class _AddStudentDataScreenState extends State<AddStudentDataScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => StudentListsScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => StudentListsScreen(),
+                      ),
                     );
                   },
                 ),

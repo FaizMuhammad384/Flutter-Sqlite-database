@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_sqlite/db_helper/database_helper.dart';
 
-void DeleteDialogueBox(BuildContext context) {
+void DeleteDialogueBox({
+  required BuildContext context,
+  // required int id,
+  required VoidCallback? onPressed,
+}) {
   showDialog(
     context: context,
     builder: (context) => AlertDialog(
@@ -68,9 +73,15 @@ void DeleteDialogueBox(BuildContext context) {
                     ),
                     backgroundColor: Colors.red,
                   ),
-                  onPressed: () async {
-                    Navigator.pop(context);
-                  },
+                  // onPressed: () async {
+                  //   await DataBaseHelper().deleteStudent(id).then((result) {
+                  //     if (result > 0) {
+                  //       print("Result Deleted");
+                  //       Navigator.pop(context);
+                  //     };
+                  //   });
+                  // },
+                  onPressed: onPressed,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Text(
